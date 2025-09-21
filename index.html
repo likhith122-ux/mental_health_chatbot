@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mental Health Chatbot — Support First, Doctors Later 🌿💬</title>
+  <meta name="description" content="Client-side mental-health chatbot: support → exercises → escalate to doctors only if needed." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Mental Health Therapist Chatbot">
+    <header>
+      <div class="logo">🧠</div>
+      <div>
+        <h1>Mental Health Support Bot 🌿</h1>
+        <p class="lead">I'll listen, offer short exercises & coping tips — and only suggest doctors if you still need them.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main>
+        <section class="chat-card" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="chip">Support-first • Escalate-to-doctors only when needed</div>
+            <div style="display:flex;gap:8px">
+              <button class="secondary" id="refreshBtn" title="Refresh conversation">🔄 Reset</button>
+              <button class="secondary" id="saveBtn" title="Download chat">💾 Save</button>
+            </div>
+          </div>
+
+          <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+          <div class="controls" role="region" aria-label="Message controls">
+            <input id="inputBox" class="chat-input" type="text" placeholder="Type how you're feeling… e.g., 'I feel anxious' " />
+            <button id="sendBtn" class="btn">Send</button>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="small">Quick:</div>
+            <button class="secondary" onclick="quick('I am anxious')">Anxious 😟</button>
+            <button class="secondary" onclick="quick('I am depressed')">Depressed 😞</button>
+            <button class="secondary" onclick="quick('I had a panic attack')">Panic 😰</button>
+            <button class="secondary" onclick="quick('I need help')">I need help 🆘</button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <div class="card-section">
+          <h3 style="margin:0">How this bot behaves</h3>
+          <p class="small">It prioritizes supportive conversation and short evidence-based exercises (breathing, grounding, self-care). Only if you remain unwell or symptoms are severe will it ask for your location to suggest doctors.</p>
+        </div>
+
+        <div class="card-section">
+          <h4 style="margin:0">Safety first</h4>
+          <p class="small">If you are in immediate danger or thinking of harming yourself, please call emergency services (112) or your local crisis line. This bot is a demo and not a replacement for medical care.</p>
+        </div>
+
+        <div class="card-section notice">
+          <strong>Note</strong>
+          <p class="small" style="margin:8px 0 0 0">Doctor contacts are example entries for Karnataka district HQs provided earlier. Verify details before contacting.</p>
+        </div>
+
+        <footer class="app-footer">
+          <div class="small">Made with ❤️ • Demo</div>
+          <a class="link" href="#" id="aboutLink">About</a>
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <div id="aboutModal" class="modal-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>About</h3>
+      <p class="small">This chatbot first supports with exercises & coping tips. If you still don't feel better (or if symptoms are high), it will ask your district and suggest psychiatrists/clinics from the Karnataka list.</p>
+      <div style="text-align:right"><button class="btn" id="closeAboutBtn">Close</button></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
+
+
